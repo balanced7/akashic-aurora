@@ -1,0 +1,691 @@
+{
+  "chunks": [
+    {
+      "name": "add-blend",
+      "kind": "blend",
+      "from": "standard",
+      "note": "Straight addition. Correct for LIGHT -- two emitters in the same space add, they do not average -- which is why it is the default for combining fields rather than mix.",
+      "order": 50,
+      "cat": "blend",
+      "in": {
+        "col": "vec3",
+        "colB": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = col + colB;"
+    },
+    {
+      "name": "channel-rotate",
+      "kind": "modifier",
+      "from": "the wave shader's closing blend",
+      "note": "c*.4 + c.brg*.6 + c*c. The swizzle rotation is what gives that shader its iridescence. WARNING, and it is why this is off by default: it SHIFTS HUE, so anywhere hue carries meaning (the state codebook) it destroys the signal. Use on backgrounds, never on a state-bearing object.",
+      "order": 50,
+      "cat": "colour",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = col*0.4 + col.brg*0.6 + col*col;"
+    },
+    {
+      "name": "desaturate-unsensed",
+      "kind": "modifier",
+      "from": "the avatar state codebook",
+      "note": "Drives saturation from u_sat so 'we cannot see this agent' renders as grey rather than as a colour that means something else. Absence of colour is the honest rendering of absence of data.",
+      "order": 50,
+      "cat": "colour",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = mix(vec3(dot(col,vec3(0.299,0.587,0.114))), col, u_sat);"
+    },
+    {
+      "name": "filmic-curve",
+      "kind": "modifier",
+      "from": "the compositing shader Daniil pasted",
+      "note": "pow(0.8) then a lift/roll. Lifted blacks and rolled whites are why film reads as film rather than as crushed digital. Lifts the floor OFF black, so it fights a true-black brief -- pick this or the black background, not both.",
+      "order": 50,
+      "cat": "tone",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = pow(max(col,0.), vec3(0.8));\ncol = mix(vec3(0.06), vec3(0.94), col);"
+    },
+    {
+      "name": "fisheye",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Radial power curve: pincushion below 1, barrel above. Bends straight structure into something lens-like, which is why it pairs so well with tile and kaleido.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "float r = length(uv);\nuv *= pow(max(r,1e-4), (0.55 + u_round*1.1)) / max(r,1e-4);"
+    },
+    {
+      "name": "hash31",
+      "kind": "helper",
+      "from": "used everywhere today",
+      "note": "Cheap 3D hash. Good enough for value noise, not good enough for anything that must not band.",
+      "order": 10,
+      "cat": "noise",
+      "in": {},
+      "out": {},
+      "body": "float h31(vec3 p){ return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453123); }"
+    },
+    {
+      "name": "hex-grid",
+      "kind": "source",
+      "from": "the avatar's tiling, flattened to 2D",
+      "note": "A flat hex lattice. Cheap -- one fract and a couple of dots, no march -- and it is the same tiling the geodesic avatar wears, so a composition using it reads as family rather than as a borrowed texture.",
+      "order": 50,
+      "cat": "shape",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "body": "{\n  vec2 p=uv*(3.0+u_sub);\n  p.x*=1.1547;\n  vec2 a=mod(p,vec2(1.,1.732))-vec2(.5,.866);\n  vec2 bb=mod(p+vec2(.5,.866),vec2(1.,1.732))-vec2(.5,.866);\n  vec2 g=dot(a,a)<dot(bb,bb)?a:bb;\n  float e=abs(max(abs(g.x)*.866+g.y*.5,g.y));\n  float line=smoothstep(0.02+u_gap,0.0,0.5-e);\n  float pulse=.5+.5*sin(u_time*.8+floor(p.y)*.7+floor(p.x)*.4);\n  col+=mix(u_id0,u_id1,pulse)*line*(0.35+0.9*pulse);\n  alpha=line;\n}"
+    },
+    {
+      "name": "identity-wash",
+      "kind": "modifier",
+      "from": "the avatar identity gradient",
+      "note": "Pulls the image toward the agent's identity gradient without overriding the state hue. Keeps the WHO/WHAT split intact: identity tints the body, state owns the accents.",
+      "order": 50,
+      "cat": "colour",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = mix(col, col*mix(u_id0,u_id1,clamp(gl_FragCoord.x/u_res.x,0.,1.))*2.0, 0.35);"
+    },
+    {
+      "name": "kaleido",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "N-fold angular mirror. Turns any source into a mandala, and the fold count riding u_sub means a slider sweeps through symmetry orders instead of one fixed look.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "float n = floor(3.0 + u_sub*2.0);\nfloat a = atan(uv.y, uv.x), r = length(uv);\nfloat seg = 6.28318530718 / n;\na = abs(mod(a + seg*0.5, seg) - seg*0.5);\nuv = vec2(cos(a), sin(a)) * r;"
+    },
+    {
+      "name": "mix-blend",
+      "kind": "blend",
+      "from": "standard",
+      "note": "A straight 50/50 mix. Attach a mask to the mix port to make it uneven -- that edge is the one a chain cannot draw.",
+      "order": 50,
+      "cat": "blend",
+      "in": {
+        "col": "vec3",
+        "colB": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = mix(col, colB, 0.5);"
+    },
+    {
+      "name": "noise-mask",
+      "kind": "mask",
+      "from": "value-noise-3d",
+      "note": "A drifting noise mask. Feed it to mix-blend to dissolve one field into another unevenly, which is the thing a linear chain simply cannot express. Needs value-noise-3d.",
+      "order": 50,
+      "cat": "mask",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "m": "float"
+      },
+      "body": "m = smoothstep(0.35, 0.75, fbm3(vec3(uv*2.2, u_time*0.12)));"
+    },
+    {
+      "name": "orbit-swarm",
+      "kind": "source",
+      "from": "the background flock, reduced to one object",
+      "note": "Thin lines with glowing trails on tilted orbits. Trails are ANALYTIC -- sampling the orbit at t-k*dt IS the past, so there is no history buffer to keep or desynchronise. Golden-angle spacing so no two orbiters ever bunch. Needs segment-distance and rot2.",
+      "order": 50,
+      "cat": "motion",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "body": "for(int i=0;i<10;i++){\n  float fi=float(i);\n  float a1=fract(sin(fi*17.13+3.1)*43758.5453), a2=fract(sin(fi*31.77+9.7)*43758.5453);\n  vec3 pp,pc; vec2 sp,sc; float dp,dc;\n  for(int k=0;k<=5;k++){\n    float tt=u_time-float(k)*0.085;\n    float rad=1.30+a1*0.44, rate=(0.55+a2*0.9)*(0.45+u_spin*2.4);\n    float an=tt*rate+fi*2.39996;\n    pc=vec3(cos(an)*rad,0.,sin(an)*rad);\n    pR(pc.yz,(a1-0.5)*2.4); pR(pc.xy,a2*6.28318);\n    dc=pc.z+3.4; sc=pc.xy*2.3/max(dc,0.2);\n    if(k>0){\n      float dd=segD(uv,sp,sc);\n      float w=0.020/max(dc*0.42,0.2);\n      float g=w/(dd+w*0.5), fade=1.-float(k)/6.;\n      col+=mix(u_id1,u_tint,0.55)*(g*g*2.3)*fade*fade;\n    }\n    sp=sc; dp=dc;\n  }\n}\nalpha=clamp(dot(col,vec3(.5)),0.,1.);"
+    },
+    {
+      "name": "orbit",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Translate the whole domain around a small circle. The SOURCE holds still and the WORLD moves, which reads as a drifting camera rather than a wobbling object -- a different feeling entirely from rotating the thing itself.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "uv += vec2(cos(u_time*0.6), sin(u_time*0.47)) * (0.12 + 0.25*u_pulse);"
+    },
+    {
+      "name": "plasma-field",
+      "kind": "source",
+      "from": "domain warp, from the marble interior",
+      "note": "A 2D field warped by its own noise. The warp is the whole character: sampling noise at a position already displaced BY noise folds it into sheets and filaments instead of clouds. Needs value-noise-3d.",
+      "order": 50,
+      "cat": "field",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "body": "vec3 q=vec3(uv*1.6,u_time*0.07);\nfloat w=fbm3(q);\nq+=vec3(w*1.7,w*1.2,-w*0.6);\nfloat f=fbm3(q*1.4);\nf=smoothstep(0.35,0.85,f);\ncol=mix(u_id0,u_id1,clamp(w*1.3,0.,1.))*f*1.6;\nalpha=f;"
+    },
+    {
+      "name": "radial-mask",
+      "kind": "mask",
+      "from": "standard",
+      "note": "A soft radial falloff, 1 at centre. The simplest thing that is a FLOAT rather than a colour -- and therefore the simplest proof that the port types matter: this can drive a blend, and can never be mistaken for an image.",
+      "order": 50,
+      "cat": "mask",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "m": "float"
+      },
+      "body": "m = 1.0 - smoothstep(0.15, 0.95, length(uv));"
+    },
+    {
+      "name": "ripple",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Radial sine displacement travelling outward. Reads as a disturbance PROPAGATING rather than a surface wobbling, because the phase depends on radius and time together.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "float r = length(uv);\nuv += normalize(uv + 1e-6) * sin(r*(6.0+u_sub*2.0) - u_time*2.2) * (0.06 + 0.10*u_pulse);"
+    },
+    {
+      "name": "rot2",
+      "kind": "helper",
+      "from": "standard",
+      "note": "In-place 2D rotation. Two multiplies; the workhorse of every domain transform here.",
+      "order": 10,
+      "cat": "math",
+      "in": {},
+      "out": {},
+      "body": "void pR(inout vec2 p,float a){ p=cos(a)*p+sin(a)*vec2(p.y,-p.x); }"
+    },
+    {
+      "name": "screen-blend",
+      "kind": "blend",
+      "from": "standard",
+      "note": "Screen: 1-(1-a)(1-b). Brightens without clipping the way addition does, so it is the safer choice when both inputs are already near the top of the range.",
+      "order": 50,
+      "cat": "blend",
+      "in": {
+        "col": "vec3",
+        "colB": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = 1.0 - (1.0 - clamp(col,0.,1.)) * (1.0 - clamp(colB,0.,1.));"
+    },
+    {
+      "name": "segment-distance",
+      "kind": "helper",
+      "from": "standard; used by the flock and the orbit swarm",
+      "note": "Distance from a point to a line segment. The one genuinely per-pixel operation in any trail renderer -- everything else about a trail can be precomputed.",
+      "order": 10,
+      "cat": "math",
+      "in": {},
+      "out": {},
+      "body": "float segD(vec2 p,vec2 a,vec2 b){\n  vec2 pa=p-a, ba=b-a;\n  float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-6),0.,1.);\n  return length(pa-ba*h);\n}"
+    },
+    {
+      "name": "sphere-glass",
+      "kind": "source",
+      "from": "the marble, reduced to its shell",
+      "note": "A raymarch-free glass sphere: the ray-sphere crossing is closed form, so this costs one sqrt rather than a march. Fresnel rim plus a tinted interior. The cheapest way to get a believable solid into a composition.",
+      "order": 50,
+      "cat": "shape",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "body": "{\n  vec3 ro=vec3(0,0,-3.2), rd=normalize(vec3(uv,2.2));\n  float b=dot(ro,rd), cc=dot(ro,ro)-1.0, dsc=b*b-cc;\n  if(dsc>0.){\n    float s=sqrt(dsc);\n    vec3 nn=normalize(ro+rd*(-b-s));\n    float fres=pow(1.-max(0.,dot(-rd,nn)),3.2);\n    float lam=max(0.,dot(nn,normalize(vec3(.5,.7,-.6))));\n    col+=mix(u_id0,u_id1,nn.y*.5+.5)*(0.18+0.55*lam);\n    col+=fres*mix(u_tint,vec3(1.),0.4)*1.3;\n    alpha=clamp(0.55+fres,0.,1.);\n  }\n}"
+    },
+    {
+      "name": "superlinear-highlight",
+      "kind": "modifier",
+      "from": "the c*c term of the wave shader",
+      "note": "Squaring leaves the dark two-thirds essentially untouched and pays out only at the crests, so mids sink toward black while bright nodes bloom. This is how an image gets DARKER and more striking at once instead of trading one for the other. Put it BEFORE tanh or the shoulder gets re-expanded.",
+      "order": 50,
+      "cat": "tone",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col += col * col * 0.85;"
+    },
+    {
+      "name": "superquadric-slices",
+      "kind": "source",
+      "cat": "shape",
+      "order": 50,
+      "from": "SandS, HAL 4kb intro (the torus() + Z-sliced render), pasted by Daniil 2026-08-02",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "note": "A superquadric |x|^n+|y|^n+|z|^n morphing cube<->torus on ONE parameter, drawn by Z-SLICING rather than raymarching: the field is sampled on a fixed ladder of depth planes and the brightest contour wins. That is why it reads as glowing see-through wire and why it shows its own interior -- you are looking at a stack of cross-sections, not at a surface. 18 evaluations flat, no adaptive stepping.",
+      "body": "{\n  float T = u_time;\n  vec2 quv = uv * 0.42;\n  float kk = cos(T/3.1)/2.5 + .4;\n  float nn = 6.0 + 12.0*clamp(u_sub,0.,5.)/5.0;\n  float acc = 0.;\n  float zz = 4.5 + 2.*(nn-1.)/(nn+1.);\n  for (int i=18; i>0; i--) {\n    vec3 pp = vec3(quv*(2.+zz), zz);\n    pp.z -= 4.5;\n    vec3 rr = vec3(T/2.3, T/1.95, T/2.7), ss = sin(rr), cc2 = cos(rr);\n    pp *= mat3(cc2.y, ss.z*ss.y, -ss.y*cc2.z,\n               -ss.x*ss.y, cc2.x*cc2.z+ss.x*ss.z*cc2.y, ss.z*cc2.x-ss.x*cc2.z*cc2.y,\n               cc2.x*ss.y, ss.x*cc2.z-cc2.x*ss.z*cc2.y, ss.z*ss.x+cc2.x*cc2.z*cc2.y);\n    float n2 = 8.-6.*kk, l2 = 3.8*kk-2.;\n    vec3 ap = abs(pp);\n    float d2 = pow(pow(ap.x,n2)+pow(ap.y,n2)+pow(ap.z,n2)+l2, 2.) - kk*8.*(ap.x*ap.x + ap.y*ap.y);\n    acc = max(acc, pow(1. - min(1.,abs(d2)), 4.) / (zz-2.6));\n    zz -= 4./(nn+1.);\n  }\n  col += mix(u_id0, u_id1, clamp(acc*1.6,0.,1.)) * acc * 2.2;\n  alpha = clamp(acc*1.5, 0., 1.);\n}"
+    },
+    {
+      "name": "swirl",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Rotation by radius, so the centre stays put and the rim drags behind. The classic and still the best: it deforms without destroying, so whatever you feed it stays recognisable.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "float r = length(uv);\nfloat a = (1.6 + u_star*2.0) / (1.0 + r*2.0) + u_time*0.15*(0.3+u_spin);\nfloat c = cos(a), s = sin(a);\nuv = mat2(c,-s,s,c) * uv;"
+    },
+    {
+      "name": "tanh-tonemap",
+      "kind": "modifier",
+      "from": "the tunnel shader Daniil pasted 2026-08-02",
+      "note": "Maps [0,inf) onto [0,1) with a filmic shoulder and NEVER clips. The piece that makes every other additive effect safe: without a shoulder, distinct bright things merge into one flat white plateau, which is the classic look of an HDR field dumped into 8 bits.",
+      "order": 50,
+      "cat": "tone",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "col = tanh(col);"
+    },
+    {
+      "name": "thumb-reference",
+      "kind": "source",
+      "from": "built for the thumbnail index",
+      "order": 50,
+      "cat": "field",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "note": "Calibration ramp for thumbnails: 0->2.2 luminance across x, identity hue across y, banded, and slowly ROTATING. The motion is not decoration -- a domain operator that only bends space (kaleido, tile, fisheye) has nothing to reveal against a still reference, and its tile would sit motionless and read as a tone operator.",
+      "body": "vec2 ruv = uv;\nfloat rot = u_time * 0.45;\nruv = mat2(cos(rot),-sin(rot),sin(rot),cos(rot)) * ruv;\nruv += vec2(sin(u_time*0.7), cos(u_time*0.53)) * 0.18;\nfloat rx = ruv.x*0.5+0.5;\nfloat ramp = rx*rx*2.2;\nvec3 hue = mix(u_id0, u_id1, clamp(ruv.y*0.5+0.5,0.,1.));\nfloat band = mix(0.72, 1.0, step(0.5, fract((ruv.y*0.5+0.5)*7.0)));\nfloat vig = smoothstep(1.15, 0.2, length(uv));\ncol = hue * ramp * band * vig;\nalpha = 1.0;"
+    },
+    {
+      "name": "tile",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Repeat space on a lattice. One object becomes a field of them -- and because it happens in the DOMAIN, every copy animates in step with the original rather than being a stamped duplicate.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "float k = 1.0 + floor(u_sub);\nuv = fract(uv * k * 0.5 + 0.5) * 2.0 - 1.0;"
+    },
+    {
+      "name": "torus-ring",
+      "kind": "source",
+      "from": "standard SDF torus, marched",
+      "note": "A rotating torus. Included because a ring reads as MOTION in a way a sphere cannot -- the silhouette changes as it turns, so the eye gets told the object is three-dimensional without any lighting cue. Needs rot2.",
+      "order": 50,
+      "cat": "shape",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "col": "vec3",
+        "alpha": "float"
+      },
+      "body": "{\n  vec3 ro=vec3(0,0,-3.4), rd=normalize(vec3(uv,2.2));\n  float t=0.; float hit=0.; vec3 p;\n  for(int i=0;i<40;i++){\n    p=ro+rd*t;\n    vec3 q=p; pR(q.yz,u_time*0.35*(0.3+u_spin)); pR(q.xy,u_time*0.21);\n    float d=length(vec2(length(q.xz)-1.0,q.y))-0.28;\n    if(d<0.002){ hit=1.; break; }\n    t+=d*0.85; if(t>8.) break;\n  }\n  if(hit>0.5){\n    float sh=1.-clamp((t-2.2)/2.2,0.,1.);\n    col+=mix(u_id0,u_id1,sh)*(0.25+0.9*sh);\n    col+=u_tint*0.35*sh;\n    alpha=1.;\n  }\n}"
+    },
+    {
+      "name": "triangular-dither",
+      "kind": "modifier",
+      "from": "adapted from the fog shaders' march jitter",
+      "note": "A DIFFERENCE of two hashes gives a triangular distribution -- the correct shape for breaking quantisation, effective at about half the amplitude uniform noise needs. Amplitude is ~1.6/255: a darker image needs LESS grain, not more, while still needing one code value to break ramps. Must be LAST, at the quantisation step.",
+      "order": 50,
+      "cat": "frame",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "{\n  float n1=fract(sin(dot(gl_FragCoord.xy+u_time*1.7,vec2(12.9898,78.233)))*43758.5453);\n  float n2=fract(sin(dot(gl_FragCoord.yx-u_time*1.3,vec2(63.7264,10.8730)))*32168.4321);\n  col += (n1-n2)*(1.6/255.0);\n}"
+    },
+    {
+      "name": "value-noise-3d",
+      "kind": "helper",
+      "from": "IQ Rainforest 4ttSWf, via the Wallis fog shader",
+      "note": "Textureless 3D value noise. Chosen for volumetrics because a texture fetch per march step would dominate everything else in the loop. Needs h31.",
+      "order": 20,
+      "cat": "noise",
+      "in": {},
+      "out": {},
+      "body": "float vn(vec3 x){\n  vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);\n  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),\n             mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);\n}\nfloat fbm3(vec3 p){ return .55*vn(p)+.27*vn(p*2.1+7.3)+.13*vn(p*4.3+19.1); }"
+    },
+    {
+      "name": "vignette-cubic",
+      "kind": "modifier",
+      "from": "the compositing shader Daniil pasted",
+      "note": "Aspect-corrected, cubic falloff, normalised by the ACTUAL corner distance. A smoothstep starts shading from the centre outward (dimming); a cubic stays flat across the middle and falls only near the corners (framing). Normalising by 0.7071 instead of the true corner blacks out the sides of a widescreen display -- that bug is why this is a chunk and not retyped each time.",
+      "order": 50,
+      "cat": "frame",
+      "in": {
+        "col": "vec3"
+      },
+      "out": {
+        "col": "vec3"
+      },
+      "body": "{\n  float asp = u_res.x/u_res.y;\n  vec2 vuv = gl_FragCoord.xy/u_res; vuv.x = (vuv.x-0.5)*asp+0.5;\n  float vd = length(vuv-0.5)/length(vec2(0.5*asp,0.5));\n  col *= mix(1.0, 1.0 - pow(clamp(vd*0.94,0.,1.),3.0), 0.60);\n}"
+    },
+    {
+      "name": "zoom-pulse",
+      "kind": "domain",
+      "from": "built for the domain layer",
+      "note": "Breathing scale about the centre. The cheapest way to give a static source a heartbeat, and it stacks under everything else because it only touches magnitude.",
+      "order": 50,
+      "cat": "domain",
+      "in": {
+        "uv": "vec2"
+      },
+      "out": {
+        "uv": "vec2"
+      },
+      "body": "uv *= 1.0 + 0.35 * u_pulse * sin(u_time * 1.3);"
+    }
+  ],
+  "compositions": {
+    "aurora-plasma": {
+      "chain": [
+        "superlinear-highlight",
+        "tanh-tonemap",
+        "vignette-cubic",
+        "triangular-dither"
+      ],
+      "identity": "claude",
+      "source": "plasma-field",
+      "state": "thinking"
+    }
+  },
+  "graphs": {
+    "blend-demo": {
+      "edges": [
+        {
+          "from": "n2",
+          "fromPort": "col",
+          "to": "n4",
+          "toPort": "col",
+          "type": "vec3"
+        },
+        {
+          "from": "n3",
+          "fromPort": "col",
+          "to": "n4",
+          "toPort": "colB",
+          "type": "vec3"
+        },
+        {
+          "from": "n4",
+          "fromPort": "col",
+          "to": "n5",
+          "toPort": "col",
+          "type": "vec3"
+        },
+        {
+          "from": "n5",
+          "fromPort": "col",
+          "to": "n1",
+          "toPort": "col",
+          "type": "vec3"
+        }
+      ],
+      "nodes": [
+        {
+          "chunk": "__out",
+          "id": "n1",
+          "x": 420,
+          "y": 140
+        },
+        {
+          "chunk": "sphere-glass",
+          "id": "n2",
+          "x": 20,
+          "y": 20
+        },
+        {
+          "chunk": "plasma-field",
+          "id": "n3",
+          "x": 20,
+          "y": 140
+        },
+        {
+          "chunk": "screen-blend",
+          "id": "n4",
+          "x": 200,
+          "y": 70
+        },
+        {
+          "chunk": "tanh-tonemap",
+          "id": "n5",
+          "x": 330,
+          "y": 70
+        },
+        {
+          "chunk": "radial-mask",
+          "id": "n6",
+          "x": 20,
+          "y": 250
+        }
+      ],
+      "seq": 7
+    }
+  },
+  "receipt": [
+    {
+      "path": "design/vfx-chunks/add-blend.glsl",
+      "sha256": "9abd664ac3d71ce4f5906d775ee6719330d25b7d14a103164f4c40e9142ee5cb"
+    },
+    {
+      "path": "design/vfx-chunks/channel-rotate.glsl",
+      "sha256": "c95c89d73c594bfa324e06f7c039cc1c8a12c5fa4de692cb85a13acdac9892fb"
+    },
+    {
+      "path": "design/vfx-chunks/desaturate-unsensed.glsl",
+      "sha256": "63e58e82bfd5027a76d0e3bebb3968ae2689c7a33790796d6761180cef2a9169"
+    },
+    {
+      "path": "design/vfx-chunks/filmic-curve.glsl",
+      "sha256": "ef9700bbabbf7ab469c26668012ea4418fd4365b962b6c96a7e5a273a8bdac35"
+    },
+    {
+      "path": "design/vfx-chunks/fisheye.glsl",
+      "sha256": "eb852c764a9c5e7f099adecab7465ac28e83a1648f265f50d06541eefbdf0717"
+    },
+    {
+      "path": "design/vfx-chunks/hash31.glsl",
+      "sha256": "a137d26928c592c7c9225aff81000fdd1ee2b50875d292633da237160424db9a"
+    },
+    {
+      "path": "design/vfx-chunks/hex-grid.glsl",
+      "sha256": "a8df279fc08b01ba0a01ec5ff5c0ddb3ecd0e26a1d552ea7d523e05c1afaecd1"
+    },
+    {
+      "path": "design/vfx-chunks/identity-wash.glsl",
+      "sha256": "1dcdee7a906ed14081dfedc0379f0d9286e8083e4ca4a367cfc01497097455fb"
+    },
+    {
+      "path": "design/vfx-chunks/kaleido.glsl",
+      "sha256": "e92033c5adce7f677dfae65fe5f5929a45dbb84066ee1acb9769e054cde9d752"
+    },
+    {
+      "path": "design/vfx-chunks/mix-blend.glsl",
+      "sha256": "690ea716448fb3ec0069a3eb0e8006aed5f07b797282e04d2561f4e7b20fb0a9"
+    },
+    {
+      "path": "design/vfx-chunks/noise-mask.glsl",
+      "sha256": "c31c98acf98e0b93c3a54e6ecde140cc109e100954737d7752d7d65859c7fd0e"
+    },
+    {
+      "path": "design/vfx-chunks/orbit-swarm.glsl",
+      "sha256": "0ba1b35a5d9a1c1bcdce680d05879d5899ec2361af462da4be515ddf48f338c8"
+    },
+    {
+      "path": "design/vfx-chunks/orbit.glsl",
+      "sha256": "31416962c948e399c6412f83c2deda69e58e6216fda88f8af2f364ab48c1cd14"
+    },
+    {
+      "path": "design/vfx-chunks/plasma-field.glsl",
+      "sha256": "9c24550d4355f1a679164f3221a9f1976c4871799d0245cd10fd943fb5414fef"
+    },
+    {
+      "path": "design/vfx-chunks/radial-mask.glsl",
+      "sha256": "0dad054f5027072a24d13c8aa061e2629951ac0409bb3f99eba5d505980cf561"
+    },
+    {
+      "path": "design/vfx-chunks/ripple.glsl",
+      "sha256": "1af21fa896caa4f4002f9f1956d7c2e86a9315c35cb91e40c9ae042b88ac1aa4"
+    },
+    {
+      "path": "design/vfx-chunks/rot2.glsl",
+      "sha256": "2d506aeb9b7856c33ffc705cba12bef3a2c7ea23ead537f29a1bf43c9067f26c"
+    },
+    {
+      "path": "design/vfx-chunks/screen-blend.glsl",
+      "sha256": "3767a12d6e4f12007a4ae383026b3f6f00390cafd070ddf4c01ac67fea33b266"
+    },
+    {
+      "path": "design/vfx-chunks/segment-distance.glsl",
+      "sha256": "9f4de65909c7a17ae2e5823bd1f20a8bcf783a72d5e2cbdc3213891fa53187a5"
+    },
+    {
+      "path": "design/vfx-chunks/sphere-glass.glsl",
+      "sha256": "ef3f20b692c58ed8d1906c0bee894c7a8743514f8e46cf8d575080d0c94660f4"
+    },
+    {
+      "path": "design/vfx-chunks/superlinear-highlight.glsl",
+      "sha256": "45e57ec7341991fb1d8145c0df8a78ceed1dd120f5b08f6953bed8e443dc91c7"
+    },
+    {
+      "path": "design/vfx-chunks/superquadric-slices.glsl",
+      "sha256": "127425855462fb1bec691460238e90d6c351de35aee1e5ca88f5623f2847757a"
+    },
+    {
+      "path": "design/vfx-chunks/swirl.glsl",
+      "sha256": "201e4e638b4245bc78d446adf8ca71a8b650a755d79cb49dd56626e09a029891"
+    },
+    {
+      "path": "design/vfx-chunks/tanh-tonemap.glsl",
+      "sha256": "3bc5ebb1dcb3c9055a6e5a6c47cb747cc9a17e094af988989de5cc732af0470d"
+    },
+    {
+      "path": "design/vfx-chunks/thumb-reference.glsl",
+      "sha256": "71e24d849f0ecf59ed210cd872be426806c8edcc1fa674a2120be36a815e4d0c"
+    },
+    {
+      "path": "design/vfx-chunks/tile.glsl",
+      "sha256": "02ed141725ff6ee21ea5cbdfbcc2bde854b57182af2d0bb8f73198303682b107"
+    },
+    {
+      "path": "design/vfx-chunks/torus-ring.glsl",
+      "sha256": "f6a9dc4960889403276cb6168fa1d011d6baf1035dea0f4acde586064242f682"
+    },
+    {
+      "path": "design/vfx-chunks/triangular-dither.glsl",
+      "sha256": "3641b55657933632d9bd62af9205d17802f34442efe225a7d603ecd037d292a5"
+    },
+    {
+      "path": "design/vfx-chunks/value-noise-3d.glsl",
+      "sha256": "66cf1887b83811e7ef2dd6e170bd5ac3560f654e5857390db8ddc81f7d24cc89"
+    },
+    {
+      "path": "design/vfx-chunks/vignette-cubic.glsl",
+      "sha256": "9421f4e3c0c36c39116472764408e38daa7dff32b0eaec207ff7e87a300bb883"
+    },
+    {
+      "path": "design/vfx-chunks/zoom-pulse.glsl",
+      "sha256": "39e4888227b952d2603b293af34933ea0d22b7af6b4e034e1093e9db3426ebb3"
+    },
+    {
+      "path": "design/vfx-compositions.json",
+      "sha256": "cb3d494cbb1cf0ea4450dbe33a8c91b76a4da53ee243196de31cd39ad3be5a67"
+    },
+    {
+      "path": "design/vfx-graphs.json",
+      "sha256": "f4e7d9e49a86da0ca00122c411d3182782435f6a065c80ccc684db059a7e3309"
+    },
+    {
+      "path": "scripts/vfx-codegen.js",
+      "sha256": "b9576e468c65983f3c7832e18efb0711543613936717d52627d6f8ea3861bbce"
+    },
+    {
+      "path": "arsenal/web/glsl/modlib.js",
+      "sha256": "c50e6166d6f3b1a6d894f8ac6f94781f915136d3b1beaa39aebcaadb54136424"
+    }
+  ]
+}

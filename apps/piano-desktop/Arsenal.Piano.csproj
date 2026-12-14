@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Arsenal Piano</AssemblyName>
+    <RootNamespace>Arsenal.Piano</RootNamespace>
+    <Version>0.5.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets/piano.ico</ApplicationIcon>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>10.0.16</RuntimeFrameworkVersion>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../piano-core/Arsenal.Piano.Core.csproj" />
+    <ProjectReference Include="../piano-scripting/Arsenal.Piano.Scripting.csproj" />
+    <ProjectReference Include="../piano-d3d12/Arsenal.Piano.Direct3D12.csproj" />
+    <Compile Remove="Core/**/*.cs" />
+    <PackageReference Include="Microsoft.ClearScript.V8" Version="7.5.1.1" />
+    <PackageReference Include="Microsoft.ClearScript.V8.Native.win-x64" Version="7.5.1.1" />
+    <PackageReference Include="OpenTK.GLControl" Version="4.0.2" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.8.3" />
+    <EmbeddedResource Include="Assets/crystal.scene.json.gz" />
+    <EmbeddedResource Include="Assets/instruments.js" />
+    <EmbeddedResource Include="Assets/harmony.js" />
+    <EmbeddedResource Include="Assets/vfx-studio.js" />
+    <EmbeddedResource Include="Assets/vfx-catalog.json" />
+    <EmbeddedResource Include="Assets/collection/*" />
+    <EmbeddedResource Include="Assets/Previews/*.png" />
+    <EmbeddedResource Include="Shaders/*" />
+    <Compile Remove="Tests/**/*.cs" />
+  </ItemGroup>
+</Project>

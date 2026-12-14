@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+node_modules/
+artifacts/
+Assets/crystal.scene.json.gz
+Assets/instruments.js
+Assets/collection/
+build-*.txt
+
+
+Assets/theory.mjs

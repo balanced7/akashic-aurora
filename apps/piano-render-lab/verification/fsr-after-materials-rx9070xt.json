@@ -1,0 +1,726 @@
+{
+  "utc": "2026-12-12T15:15:28.6021896+00:00",
+  "backend": "Direct3D 12",
+  "sdkRelease": "2.4.0",
+  "loaderSha256": "E2191D3C0828BE45EB8AFFD4E3EC0378F2293ADC345B772A7170EDCF3B021ECB",
+  "upscalerSha256": "AAD4FCCCCB29084A655F9A4F9F613BD22C8C03FB4A0F8840148CC6543B4CCACE",
+  "scope": "Synthetic HDR round trip and moving-pattern dispatch with jitter, motion, reactivity and camera cut. Does not validate piano motion or presentation.",
+  "results": [
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 1280,
+      "height": 720,
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "moving": false,
+      "dispatches": 24,
+      "snapshots": [
+        {
+          "frame": 23,
+          "bright": [
+            4.1875,
+            0.049926758,
+            0.019973755
+          ],
+          "baseColor": [
+            0.124938965,
+            0.24975586,
+            0.49926758
+          ],
+          "trailing": [
+            0,
+            0,
+            0
+          ],
+          "flash": [
+            0.124938965,
+            0.24975586,
+            0.49951172
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0029761451,
+          "spatialQuality": null
+        }
+      ],
+      "cpuWallMs": 55.3001,
+      "gpuMs": {
+        "median": 0.29548,
+        "p95": 0.3036,
+        "samples": 16,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 1919,
+      "height": 1079,
+      "outputWidth": 1919,
+      "outputHeight": 1079,
+      "moving": false,
+      "dispatches": 24,
+      "snapshots": [
+        {
+          "frame": 23,
+          "bright": [
+            4.1953125,
+            0.049957275,
+            0.019973755
+          ],
+          "baseColor": [
+            0.124938965,
+            0.24987793,
+            0.49975586
+          ],
+          "trailing": [
+            0,
+            0,
+            0
+          ],
+          "flash": [
+            0.124938965,
+            0.24987793,
+            0.49975586
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0011160261,
+          "spatialQuality": null
+        }
+      ],
+      "cpuWallMs": 63.0761,
+      "gpuMs": {
+        "median": 0.50448,
+        "p95": 0.52,
+        "samples": 16,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 2560,
+      "height": 1440,
+      "outputWidth": 3840,
+      "outputHeight": 2160,
+      "moving": false,
+      "dispatches": 24,
+      "snapshots": [
+        {
+          "frame": 23,
+          "bright": [
+            4.1914062,
+            0.04989624,
+            0.019973755
+          ],
+          "baseColor": [
+            0.124938965,
+            0.24975586,
+            0.49975586
+          ],
+          "trailing": [
+            0,
+            0,
+            0
+          ],
+          "flash": [
+            0.124938965,
+            0.24975586,
+            0.49975586
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0020460857,
+          "spatialQuality": null
+        }
+      ],
+      "cpuWallMs": 89.8544,
+      "gpuMs": {
+        "median": 1.52924,
+        "p95": 1.56128,
+        "samples": 16,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 3840,
+      "height": 2160,
+      "outputWidth": 3840,
+      "outputHeight": 2160,
+      "moving": false,
+      "dispatches": 24,
+      "snapshots": [
+        {
+          "frame": 23,
+          "bright": [
+            4.1953125,
+            0.049957275,
+            0.019973755
+          ],
+          "baseColor": [
+            0.12487793,
+            0.24975586,
+            0.49975586
+          ],
+          "trailing": [
+            0,
+            0,
+            0
+          ],
+          "flash": [
+            0.12487793,
+            0.24963379,
+            0.49951172
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0011160261,
+          "spatialQuality": null
+        }
+      ],
+      "cpuWallMs": 89.3858,
+      "gpuMs": {
+        "median": 1.43764,
+        "p95": 1.46352,
+        "samples": 16,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 1280,
+      "height": 720,
+      "outputWidth": 1280,
+      "outputHeight": 720,
+      "moving": true,
+      "dispatches": 64,
+      "snapshots": [
+        {
+          "frame": 16,
+          "bright": [
+            3.9765625,
+            0.079711914,
+            1.1923828
+          ],
+          "baseColor": [
+            0.007965088,
+            0.013961792,
+            0.023895264
+          ],
+          "trailing": [
+            0.007980347,
+            0.01398468,
+            0.023910522
+          ],
+          "flash": [
+            0.019973755,
+            3.0117188,
+            1.0234375
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.005859375,
+          "spatialQuality": null
+        },
+        {
+          "frame": 24,
+          "bright": [
+            3.9707031,
+            0.079711914,
+            1.1875
+          ],
+          "baseColor": [
+            0.007972717,
+            0.013961792,
+            0.023864746
+          ],
+          "trailing": [
+            0.007972717,
+            0.013961792,
+            0.023864746
+          ],
+          "flash": [
+            0.019973755,
+            0.01499939,
+            0.024993896
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0073242188,
+          "spatialQuality": null
+        },
+        {
+          "frame": 32,
+          "bright": [
+            3.9980469,
+            0.07989502,
+            1.1982422
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "trailing": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "flash": [
+            0.019973755,
+            0.01499176,
+            0.024978638
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.00048828125,
+          "spatialQuality": null
+        },
+        {
+          "frame": 63,
+          "bright": [
+            3.9609375,
+            0.07965088,
+            1.1875
+          ],
+          "baseColor": [
+            0.007965088,
+            0.013977051,
+            0.023895264
+          ],
+          "trailing": [
+            0.007965088,
+            0.013969421,
+            0.023880005
+          ],
+          "flash": [
+            0.01991272,
+            0.014953613,
+            0.024871826
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.009765625,
+          "spatialQuality": {
+            "pixels": 32768,
+            "referenceSamplesPerPixel": 256,
+            "rawLinearRedMse": 0.4135301847386943,
+            "fsrLinearRedMse": 0.25465720999828395,
+            "errorReduction": 0.38418712975160596,
+            "scope": "Static diagonal region in final frame, 256-sample box-filter reference; no claim about piano or temporal stability"
+          }
+        }
+      ],
+      "cpuWallMs": 88.8416,
+      "gpuMs": {
+        "median": 0.24056,
+        "p95": 0.24904,
+        "samples": 55,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 1919,
+      "height": 1079,
+      "outputWidth": 1919,
+      "outputHeight": 1079,
+      "moving": true,
+      "dispatches": 64,
+      "snapshots": [
+        {
+          "frame": 16,
+          "bright": [
+            3.9726562,
+            0.07965088,
+            1.1894531
+          ],
+          "baseColor": [
+            0.007972717,
+            0.013969421,
+            0.023880005
+          ],
+          "trailing": [
+            0.007980347,
+            0.013977051,
+            0.023956299
+          ],
+          "flash": [
+            0.019973755,
+            3.0117188,
+            1.0234375
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0068359375,
+          "spatialQuality": null
+        },
+        {
+          "frame": 24,
+          "bright": [
+            3.9707031,
+            0.079711914,
+            1.1914062
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01398468,
+            0.023956299
+          ],
+          "trailing": [
+            0.007980347,
+            0.013977051,
+            0.023925781
+          ],
+          "flash": [
+            0.019973755,
+            0.01499939,
+            0.024993896
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0073242188,
+          "spatialQuality": null
+        },
+        {
+          "frame": 32,
+          "bright": [
+            3.9980469,
+            0.07989502,
+            1.1982422
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "trailing": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "flash": [
+            0.019973755,
+            0.01499176,
+            0.024978638
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.00048828125,
+          "spatialQuality": null
+        },
+        {
+          "frame": 63,
+          "bright": [
+            3.9648438,
+            0.079589844,
+            1.1875
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01398468,
+            0.023956299
+          ],
+          "trailing": [
+            0.007980347,
+            0.013961792,
+            0.023925781
+          ],
+          "flash": [
+            0.019897461,
+            0.0149383545,
+            0.024887085
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0087890625,
+          "spatialQuality": {
+            "pixels": 32768,
+            "referenceSamplesPerPixel": 256,
+            "rawLinearRedMse": 0.41211318885722537,
+            "fsrLinearRedMse": 0.2582969539586313,
+            "errorReduction": 0.3732378362486307,
+            "scope": "Static diagonal region in final frame, 256-sample box-filter reference; no claim about piano or temporal stability"
+          }
+        }
+      ],
+      "cpuWallMs": 144.4551,
+      "gpuMs": {
+        "median": 0.4142,
+        "p95": 0.42656,
+        "samples": 55,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 2560,
+      "height": 1440,
+      "outputWidth": 3840,
+      "outputHeight": 2160,
+      "moving": true,
+      "dispatches": 64,
+      "snapshots": [
+        {
+          "frame": 16,
+          "bright": [
+            3.9726562,
+            0.079711914,
+            1.1904297
+          ],
+          "baseColor": [
+            0.007972717,
+            0.013938904,
+            0.023864746
+          ],
+          "trailing": [
+            0.007987976,
+            0.013977051,
+            0.02394104
+          ],
+          "flash": [
+            0.019973755,
+            3.0117188,
+            1.0234375
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0068359375,
+          "spatialQuality": null
+        },
+        {
+          "frame": 24,
+          "bright": [
+            3.9707031,
+            0.079589844,
+            1.1904297
+          ],
+          "baseColor": [
+            0.007987976,
+            0.013969421,
+            0.02394104
+          ],
+          "trailing": [
+            0.007987976,
+            0.013969421,
+            0.023925781
+          ],
+          "flash": [
+            0.019973755,
+            0.01499939,
+            0.024993896
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0073242188,
+          "spatialQuality": null
+        },
+        {
+          "frame": 32,
+          "bright": [
+            3.9980469,
+            0.07989502,
+            1.1982422
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "trailing": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "flash": [
+            0.019973755,
+            0.01499176,
+            0.024978638
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.00048828125,
+          "spatialQuality": null
+        },
+        {
+          "frame": 63,
+          "bright": [
+            3.9746094,
+            0.07965088,
+            1.1914062
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01398468,
+            0.023956299
+          ],
+          "trailing": [
+            0.007987976,
+            0.013969421,
+            0.02394104
+          ],
+          "flash": [
+            0.019897461,
+            0.014923096,
+            0.024887085
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0063476562,
+          "spatialQuality": {
+            "pixels": 32768,
+            "referenceSamplesPerPixel": 256,
+            "rawLinearRedMse": 0.4359170188166782,
+            "fsrLinearRedMse": 0.20459847508911608,
+            "errorReduction": 0.5306481136145811,
+            "scope": "Static diagonal region in final frame, 256-sample box-filter reference; no claim about piano or temporal stability"
+          }
+        }
+      ],
+      "cpuWallMs": 225.9198,
+      "gpuMs": {
+        "median": 1.30632,
+        "p95": 1.3436,
+        "samples": 55,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    },
+    {
+      "adapter": "AMD Radeon RX 9070 XT",
+      "Provider": "4.1.2",
+      "width": 3840,
+      "height": 2160,
+      "outputWidth": 3840,
+      "outputHeight": 2160,
+      "moving": true,
+      "dispatches": 64,
+      "snapshots": [
+        {
+          "frame": 16,
+          "bright": [
+            3.9609375,
+            0.079589844,
+            1.1845703
+          ],
+          "baseColor": [
+            0.007980347,
+            0.013977051,
+            0.023910522
+          ],
+          "trailing": [
+            0.007987976,
+            0.01399231,
+            0.023956299
+          ],
+          "flash": [
+            0.019973755,
+            3.0117188,
+            1.0234375
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.009765625,
+          "spatialQuality": null
+        },
+        {
+          "frame": 24,
+          "bright": [
+            3.9707031,
+            0.07965088,
+            1.1914062
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "trailing": [
+            0.007980347,
+            0.01398468,
+            0.02394104
+          ],
+          "flash": [
+            0.019973755,
+            0.01499939,
+            0.024993896
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0073242188,
+          "spatialQuality": null
+        },
+        {
+          "frame": 32,
+          "bright": [
+            3.9980469,
+            0.07989502,
+            1.1982422
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "trailing": [
+            0.007987976,
+            0.01399231,
+            0.023971558
+          ],
+          "flash": [
+            0.019973755,
+            0.01499176,
+            0.024978638
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.00048828125,
+          "spatialQuality": null
+        },
+        {
+          "frame": 63,
+          "bright": [
+            3.96875,
+            0.07965088,
+            1.1904297
+          ],
+          "baseColor": [
+            0.007987976,
+            0.01399231,
+            0.023956299
+          ],
+          "trailing": [
+            0.007980347,
+            0.01398468,
+            0.023910522
+          ],
+          "flash": [
+            0.019882202,
+            0.014930725,
+            0.024856567
+          ],
+          "nonFinite": 0,
+          "relativeBrightError": 0.0078125,
+          "spatialQuality": {
+            "pixels": 32768,
+            "referenceSamplesPerPixel": 256,
+            "rawLinearRedMse": 0.42388792602813014,
+            "fsrLinearRedMse": 0.2651300841974616,
+            "errorReduction": 0.3745278694730574,
+            "scope": "Static diagonal region in final frame, 256-sample box-filter reference; no claim about piano or temporal stability"
+          }
+        }
+      ],
+      "cpuWallMs": 259.674,
+      "gpuMs": {
+        "median": 1.4356,
+        "p95": 1.49276,
+        "samples": 55,
+        "scope": "FSR dispatch only; excludes scene rendering, presentation, first eight warmup frames and camera-cut reset"
+      },
+      "timingNote": "Includes CPU fence wait after every dispatch; not a production GPU performance measurement.",
+      "messages": []
+    }
+  ]
+}

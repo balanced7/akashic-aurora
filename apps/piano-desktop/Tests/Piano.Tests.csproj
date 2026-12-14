@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../piano-core/Arsenal.Piano.Core.csproj" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../arsenal-engine/Arsenal.Engine.csproj" />
+    <Compile Include="../Graphics/Camera.cs" Link="Graphics/Camera.cs" />
+    <Compile Include="../Graphics/CameraDirector.cs" Link="Graphics/CameraDirector.cs" />
+    <Compile Include="../Platform/PreviewFeed.cs" Link="Platform/PreviewFeed.cs" />
+    <Compile Include="../Platform/WindowsMidi.cs" Link="Platform/WindowsMidi.cs" />
+    <Compile Include="../Platform/MidiHostServer.cs" Link="Platform/MidiHostServer.cs" />
+    <Compile Include="../Platform/MidiHostProcess.cs" Link="Platform/MidiHostProcess.cs" />
+    <Compile Include="../Platform/MidiBrokerInput.cs" Link="Platform/MidiBrokerInput.cs" />
+    <PackageReference Include="OpenTK.Mathematics" Version="4.9.3" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../arsenal-engine-d3d12/Arsenal.Engine.Direct3D12.csproj" />
+    <ProjectReference Include="../piano-core/Arsenal.Piano.Core.csproj" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.8.3" />
+    <Compile Include="../piano-render-lab/PianoAsset.cs" Link="PianoAsset.cs" />
+    <Compile Include="../piano-render-lab/PianoStudyRenderer.cs" Link="PianoStudyRenderer.cs" />
+    <EmbeddedResource Include="../piano-render-lab/Shaders/piano-study.hlsl" Link="Shaders/piano-study.hlsl" />
+    <EmbeddedResource Include="Shaders/*.hlsl" />
+    <InternalsVisibleTo Include="Arsenal Piano" />
+    <InternalsVisibleTo Include="Piano.RenderLab" />
+  </ItemGroup>
+</Project>

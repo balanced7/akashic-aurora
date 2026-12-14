@@ -58,6 +58,8 @@
 // only: no shader compiles, and the glass materials are never touched (while the light is on in a DoubleSide look, the
 // leg mesh is drawn unculled and hands the light its place after the far faces; see the block comment above UK).
 
+import {createSpaceSoundboard,SPACE_BEDS} from './space-soundboard.js';
+import {createCrystalBodyFlow,exteriorFlowGeometry,BODY_FLOWS} from './crystal-body-flow.js';
 const MM = 1225.7 / 52;
 const DEG = Math.PI / 180;
 const KEY_STYLE = Object.freeze({ whiteColor: 0xe8e4db, blackColor: 0x0b0c10, capHeight: null, frontLip: 0.28 });
@@ -2005,7 +2007,7 @@ export default {
     // the music desk's slab is x -15..15, y -0.2 (its lip) .. 9.5 in its own frame (deskGeo below); satin feathers its
     // top only, so its sides and bottom are given far outside the desk
     const glassDesk = makeGlass(GLASS.thickness, LG.partCase, [1000, -1000, 9.5, SATIN.feather]);
-    const gold = new THREE.MeshPhysicalMaterial({ color: 0xc8a052, metalness: 0.55, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+    const gold = new THREE.MeshPhysicalMaterial({name:'Crystal gold frame', color: 0xc8a052, metalness: 0.55, roughness: 0.36, clearcoat: 0.5, clearcoatRoughness: 0.25 });
     const brass = new THREE.MeshPhysicalMaterial({ color: 0xd9b46c, metalness: 0.7, roughness: 0.28 });
     const grain = grainTexture(THREE);
     texs.push(grain);
@@ -2184,7 +2186,8 @@ export default {
     setPane(legGeo, legRuns);
     const body = add(new THREE.Mesh(bodyGeo, glass));
     const legMesh = add(new THREE.Mesh(legGeo, glassLeg));   // the under-key light draws after its far faces (makeUnderKey)
-    geos.push(bodyGeo, legGeo);
+    const legFlowGeo=exteriorFlowGeometry(legGeo,legRuns.slice(0,3).reduce((n,[count])=>n+count,0));
+    geos.push(bodyGeo, legGeo,legFlowGeo);
 
     // music desk (glass) and its etched chord name
     const deskGroup = new THREE.Group();
@@ -2263,7 +2266,9 @@ export default {
     boardGeo.rotateX(-Math.PI / 2);
     boardGeo.translate(0, G.boardY, 0);
     geos.push(boardGeo);
-    add(new THREE.Mesh(boardGeo, spruce));
+    const boardMesh=add(new THREE.Mesh(boardGeo, spruce));boardMesh.name='crystal-soundboard';
+    const spaceBed=createSpaceSoundboard(THREE,{mesh:boardMesh,wood:spruce,ornamental:ctx.ornamentalMotion});
+    spaceBed.configure(options);
 
     // wood: hammer flange rail, rest rail, damper guide rail
     const hx0 = -26, pitch = 52 / N;
@@ -2447,6 +2452,10 @@ export default {
       look: () => glassLook, legMesh, strikeT, strikeV, strikeCol, bodyLvl, alive, held, dampT });
     add(uk.mesh); geos.push(uk.geo); mats.push(uk.mat); texs.push(...uk.texs);
     uk.setSet(options.runes); uk.setMode(options.underkey);
+    const bodyFlow=createCrystalBodyFlow(THREE,{first,bodyLvl,strikeCol,ornamental:ctx.ornamentalMotion,
+      surfaces:[{parent:body,geometry:bodyGeo,name:'case'},{parent:legMesh,geometry:legFlowGeo,name:'legs'},
+        {parent:lid,geometry:lidGeo,name:'lid'},{parent:deskGroup,geometry:deskGeo,name:'desk'}]});
+    bodyFlow.configure(options);
     function lgPush(i, v, t0) {                       // light enters when the hammer reaches the string
       const e = lgHead;
       lgHead = (lgHead + 1) % LG.events;
@@ -2584,7 +2593,7 @@ export default {
       seeded = false;
       edgeAcc.setRGB(0, 0, 0); etchLevel = 0; etchFlash = 0; pedalAng = 0;
       clearLine();
-      uk.reset();
+      uk.reset();spaceBed.reset();bodyFlow.reset();
       glowArr.fill(0); glowAttr.needsUpdate = true;
       strikeU.value.setRGB(0, 0, 0);
       etchMat.color.setRGB(0, 0, 0);
@@ -2642,6 +2651,8 @@ export default {
       // The under-key light lists Off first, so a saved take or a receipt that never chose it is unchanged.
       optionsSpec: [{ key: "glass", label: "Glass", title: GLASS_TITLE,
         choices: Object.entries(GLASS_LOOKS).map(([value, L]) => ({ value, name: L.name })) },
+      {key:'soundboard',label:'Bed beneath strings',choices:SPACE_BEDS},
+      {key:'bodyFlow',label:'Body flow',choices:BODY_FLOWS},
       { key: "underkey", label: "Under-key light", title: UNDERKEY_TITLE,
         choices: UK_MODES.map(([value, name]) => ({ value, name })) },
       { key: "runes", label: "Runes", title: RUNES_TITLE,
@@ -2761,7 +2772,7 @@ export default {
         }
         if (glowDirty) glowAttr.needsUpdate = true;
         // the under-key light, after the loop above: it reads this frame's bodyLvl, alive, held and dampT
-        uk.update(t, dt);
+        uk.update(t, dt);spaceBed.update(dt,bodyLvl);bodyFlow.update(dt);
         strU.uTime.value = t;
         pedalAng = Math.abs(pedalAng - (pedal ? -0.11 : 0)) < 1e-4 ? (pedal ? -0.11 : 0) : damp(pedalAng, pedal ? -0.11 : 0, 0.05, dt);
         pose(dt);
@@ -2772,7 +2783,7 @@ export default {
         // the etched chord name
         if (deskGroup.visible) {
           const chord = state && state.chord, name = chord && chord.name ? chord.name : null;
-          if (name !== etchName) {
+          if (name !== etchName || (chord && (chord.nns || "") !== etchNns)) {
             // no flare in portrait: there the etch sits behind the note bars and would echo the page's chord header
             if (name) { drawEtch(name, chord.nns || ""); etchFlash = portrait ? 0 : ETCH.flash; }
             etchName = name;
@@ -2802,9 +2813,11 @@ export default {
         // the under-key light: uniforms only, never a recompile, never the glass
         if (o && "runes" in o) uk.setSet(options.runes);
         if (o && "underkey" in o) uk.setMode(options.underkey);
+        spaceBed.configure(o||{});bodyFlow.configure(o||{});
       },
       get framing() { return framing; },
       dispose() {
+        spaceBed.dispose();bodyFlow.dispose();
         scene.remove(group);
         if (fontSet && fontSet.removeEventListener) fontSet.removeEventListener("loadingdone", onFontsLoaded);
         for (const g of geos) g.dispose();

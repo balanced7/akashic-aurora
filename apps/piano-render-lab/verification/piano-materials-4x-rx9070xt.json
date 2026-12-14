@@ -1,0 +1,622 @@
+{
+  "utc": "2026-12-12T15:15:00.630093+00:00",
+  "backend": "Direct3D 12",
+  "Adapter": "AMD Radeon RX 9070 XT",
+  "DebugLayer": true,
+  "quick": false,
+  "samples": 4,
+  "assetPath": "C:\\Users\\L5\\.codex\\worktrees\\6101\\AI-Setup\\apps\\piano-desktop\\Assets\\collection\\glass-piano.json.gz",
+  "Sha256": "8B4FF5723F2A12B1067D582AA9CD3AD8111797D441B5933C1564FAE21D832618",
+  "meshCount": 17,
+  "instances": 574,
+  "triangles": 105621,
+  "Skipped": [
+    "glass studio-map hook",
+    "Mesh-4",
+    "glass under-key light",
+    "Native scale guidance white",
+    "Native scale guidance black",
+    "Native floor"
+  ],
+  "imported": [
+    {
+      "Name": "Mesh-1",
+      "InstanceCount": 1,
+      "triangles": 9368,
+      "Glass": true,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-2",
+      "InstanceCount": 1,
+      "triangles": 1292,
+      "Glass": true,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-3",
+      "InstanceCount": 1,
+      "triangles": 152,
+      "Glass": true,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-5",
+      "InstanceCount": 1,
+      "triangles": 6986,
+      "Glass": true,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-6",
+      "InstanceCount": 1,
+      "triangles": 56,
+      "Glass": true,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-7",
+      "InstanceCount": 1,
+      "triangles": 8656,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-8",
+      "InstanceCount": 1,
+      "triangles": 205,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-9",
+      "InstanceCount": 1,
+      "triangles": 228,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-10",
+      "InstanceCount": 1,
+      "triangles": 1056,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-11",
+      "InstanceCount": 1,
+      "triangles": 4122,
+      "Glass": false,
+      "Strings": true
+    },
+    {
+      "Name": "Mesh-12",
+      "InstanceCount": 229,
+      "triangles": 24,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-13",
+      "InstanceCount": 88,
+      "triangles": 36,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-14",
+      "InstanceCount": 88,
+      "triangles": 72,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-15",
+      "InstanceCount": 68,
+      "triangles": 96,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Mesh-16",
+      "InstanceCount": 3,
+      "triangles": 76,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Ivory keys",
+      "InstanceCount": 52,
+      "triangles": 588,
+      "Glass": false,
+      "Strings": false
+    },
+    {
+      "Name": "Ebony keys",
+      "InstanceCount": 36,
+      "triangles": 588,
+      "Glass": false,
+      "Strings": false
+    }
+  ],
+  "filter": "Sample-frequency material evaluation at covered MSAA locations for opaque and glass surfaces; strings retain analytic pixel coverage; authored roughness unchanged.",
+  "limits": "Rest-state material study. Thin-shell glass reflection only; no refraction, musical shaders, display swapchain or FSR. SDR PNG previews are not HDR presentation evidence.",
+  "reference": "4x linear resolution with 4x MSAA, unfiltered shader, linear-light box downsample. 16 shading pixels and 64 geometric coverage samples per output pixel; not a converged ground truth.",
+  "timing": "GPU render/resolve only, excluding upload, shader compile, readback and CPU fence waits. Live piano shares GPU; not an application frame-rate promise.",
+  "metrics": "MSE uses per-channel x/(1\u002Bx) on linear RGB. Energy ratio is a linear RGB sum, not luminance. Whole-frame energy includes background; highlight masks use only opaque specular-pass pixels with majority reference material coverage and max RGB \u003E 0.1. Camera samples measure spatial error, not motion-compensated flicker.",
+  "acceptance": {
+    "evaluated": true,
+    "passed": false,
+    "failures": [
+      "keys/0/keys: highlight error, energy or coverage gate failed",
+      "keys/1/keys: highlight error, energy or coverage gate failed"
+    ],
+    "sceneImprovementMinimum": 0.1,
+    "highlightEnergyTolerance": 0.05,
+    "highlightMseRegressionTolerance": 0.05
+  },
+  "checks": {
+    "transformFixture": true,
+    "opaqueDrawOrderMse": 6.73278867853872E-07,
+    "depthChanged": 0,
+    "exactDepthOwnershipTies": 5,
+    "covered": 82975,
+    "nonFinitePixels": 0,
+    "validationMessages": []
+  },
+  "results": [
+    {
+      "name": "hero",
+      "width": 1280,
+      "height": 720,
+      "samples": 4,
+      "baselineGpuMs": 0.1904,
+      "filteredGpuMs": 0.2586,
+      "peak": 6.1328125
+    },
+    {
+      "name": "keys",
+      "width": 1280,
+      "height": 720,
+      "samples": 4,
+      "baselineGpuMs": 0.24368,
+      "filteredGpuMs": 0.481,
+      "peak": 6.3554688
+    },
+    {
+      "name": "bevel",
+      "width": 1280,
+      "height": 720,
+      "samples": 4,
+      "baselineGpuMs": 0.20388,
+      "filteredGpuMs": 0.33796,
+      "peak": 5.8867188
+    },
+    {
+      "name": "resolution",
+      "width": 1919,
+      "height": 1079,
+      "samples": 4,
+      "baseline": {
+        "medianMs": 0.44096,
+        "p95Ms": 0.45452
+      },
+      "sampleShading": {
+        "medianMs": 0.91748,
+        "p95Ms": 0.95472
+      },
+      "frames": 10
+    },
+    {
+      "name": "resolution",
+      "width": 3840,
+      "height": 2160,
+      "samples": 4,
+      "baseline": {
+        "medianMs": 1.4206,
+        "p95Ms": 1.4868
+      },
+      "sampleShading": {
+        "medianMs": 3.09596,
+        "p95Ms": 3.25308
+      },
+      "frames": 10
+    }
+  ],
+  "quality": [
+    {
+      "name": "keys",
+      "frame": 0,
+      "baseline": {
+        "Mse": 9.385559287432255E-05,
+        "LinearRgbEnergyRatio": 0.9976031197188242,
+        "MaxError": 0.33699092852501045
+      },
+      "filtered": {
+        "Mse": 7.004366780685874E-05,
+        "LinearRgbEnergyRatio": 0.9961868249010744,
+        "MaxError": 0.33699092852501045
+      },
+      "improvement": 0.2537081098549897
+    },
+    {
+      "name": "keys",
+      "frame": 1,
+      "baseline": {
+        "Mse": 9.34951369435116E-05,
+        "LinearRgbEnergyRatio": 0.9988405168444339,
+        "MaxError": 0.2758133564402668
+      },
+      "filtered": {
+        "Mse": 6.980633441001875E-05,
+        "LinearRgbEnergyRatio": 0.9969805343876752,
+        "MaxError": 0.2964724520179291
+      },
+      "improvement": 0.25336935489816204
+    },
+    {
+      "name": "keys",
+      "frame": 2,
+      "baseline": {
+        "Mse": 9.203424303642366E-05,
+        "LinearRgbEnergyRatio": 0.9989495389223856,
+        "MaxError": 0.2775423598425484
+      },
+      "filtered": {
+        "Mse": 6.8810972964006E-05,
+        "LinearRgbEnergyRatio": 0.996796766684128,
+        "MaxError": 0.24872413596997872
+      },
+      "improvement": 0.2523329285516781
+    },
+    {
+      "name": "keys",
+      "frame": 3,
+      "baseline": {
+        "Mse": 8.99306328503482E-05,
+        "LinearRgbEnergyRatio": 0.9986766414983712,
+        "MaxError": 0.3152519287658924
+      },
+      "filtered": {
+        "Mse": 6.723164240230708E-05,
+        "LinearRgbEnergyRatio": 0.9964924035881116,
+        "MaxError": 0.27230618262618045
+      },
+      "improvement": 0.252405545569929
+    },
+    {
+      "name": "bevel",
+      "frame": 0,
+      "baseline": {
+        "Mse": 4.211531941250267E-05,
+        "LinearRgbEnergyRatio": 0.9964557575959924,
+        "MaxError": 0.2649753396973895
+      },
+      "filtered": {
+        "Mse": 2.1946111891329982E-05,
+        "LinearRgbEnergyRatio": 1.0044059396698781,
+        "MaxError": 0.20053007068494322
+      },
+      "improvement": 0.4789042990182121
+    },
+    {
+      "name": "bevel",
+      "frame": 1,
+      "baseline": {
+        "Mse": 4.102042300056107E-05,
+        "LinearRgbEnergyRatio": 0.997395035106886,
+        "MaxError": 0.2612618697858536
+      },
+      "filtered": {
+        "Mse": 2.2396429714214628E-05,
+        "LinearRgbEnergyRatio": 1.0049480924581475,
+        "MaxError": 0.1707003185508948
+      },
+      "improvement": 0.4540175825610503
+    },
+    {
+      "name": "bevel",
+      "frame": 2,
+      "baseline": {
+        "Mse": 4.182498644347908E-05,
+        "LinearRgbEnergyRatio": 0.9990864776237065,
+        "MaxError": 0.4489043027285875
+      },
+      "filtered": {
+        "Mse": 2.297393106216066E-05,
+        "LinearRgbEnergyRatio": 1.0047233655996544,
+        "MaxError": 0.4489062009243974
+      },
+      "improvement": 0.4507127672783139
+    },
+    {
+      "name": "bevel",
+      "frame": 3,
+      "baseline": {
+        "Mse": 4.2982534246593114E-05,
+        "LinearRgbEnergyRatio": 0.9974863344959379,
+        "MaxError": 0.20038581620541357
+      },
+      "filtered": {
+        "Mse": 2.1285216903496036E-05,
+        "LinearRgbEnergyRatio": 1.0005976563341283,
+        "MaxError": 0.18912271672814282
+      },
+      "improvement": 0.5047938127291053
+    }
+  ],
+  "highlights": [
+    {
+      "name": "keys",
+      "frame": 0,
+      "region": "gold",
+      "pixels": 6277,
+      "baseline": {
+        "Mse": 0.0008397648859364166,
+        "LinearRgbEnergyRatio": 1.0110380290279748,
+        "MaxError": 0.3318390692342431
+      },
+      "filtered": {
+        "Mse": 0.00012647228112024953,
+        "LinearRgbEnergyRatio": 1.0025594771975344,
+        "MaxError": 0.19620684150293793
+      },
+      "materialCoverageMse": 0.0005282647711884658
+    },
+    {
+      "name": "keys",
+      "frame": 0,
+      "region": "keys",
+      "pixels": 396,
+      "baseline": {
+        "Mse": 0.002232743047872353,
+        "LinearRgbEnergyRatio": 1.055817256698437,
+        "MaxError": 0.11212378679025367
+      },
+      "filtered": {
+        "Mse": 0.002217424960422863,
+        "LinearRgbEnergyRatio": 1.0550904646353323,
+        "MaxError": 0.11202025924093553
+      },
+      "materialCoverageMse": 0
+    },
+    {
+      "name": "keys",
+      "frame": 1,
+      "region": "gold",
+      "pixels": 6240,
+      "baseline": {
+        "Mse": 0.0007917678082387941,
+        "LinearRgbEnergyRatio": 1.012877127907662,
+        "MaxError": 0.29529612488825885
+      },
+      "filtered": {
+        "Mse": 0.00013103612511835433,
+        "LinearRgbEnergyRatio": 1.0023058360940156,
+        "MaxError": 0.24461750888688832
+      },
+      "materialCoverageMse": 0.0005208724584334936
+    },
+    {
+      "name": "keys",
+      "frame": 1,
+      "region": "keys",
+      "pixels": 402,
+      "baseline": {
+        "Mse": 0.0023472941484439236,
+        "LinearRgbEnergyRatio": 1.0552404585960702,
+        "MaxError": 0.11963360434148437
+      },
+      "filtered": {
+        "Mse": 0.002285975600145757,
+        "LinearRgbEnergyRatio": 1.0565761816746553,
+        "MaxError": 0.11971804777313755
+      },
+      "materialCoverageMse": 0
+    },
+    {
+      "name": "keys",
+      "frame": 2,
+      "region": "gold",
+      "pixels": 6204,
+      "baseline": {
+        "Mse": 0.0007985054927838617,
+        "LinearRgbEnergyRatio": 1.01333618555656,
+        "MaxError": 0.3194381740945823
+      },
+      "filtered": {
+        "Mse": 0.00013739058410482404,
+        "LinearRgbEnergyRatio": 1.0030189571355752,
+        "MaxError": 0.3194381740945823
+      },
+      "materialCoverageMse": 0.0005663558792714378
+    },
+    {
+      "name": "keys",
+      "frame": 2,
+      "region": "keys",
+      "pixels": 396,
+      "baseline": {
+        "Mse": 0.0023350396957602707,
+        "LinearRgbEnergyRatio": 1.0478555790924644,
+        "MaxError": 0.1226874166680938
+      },
+      "filtered": {
+        "Mse": 0.002229094932538405,
+        "LinearRgbEnergyRatio": 1.0498587976352152,
+        "MaxError": 0.11142485666959492
+      },
+      "materialCoverageMse": 0
+    },
+    {
+      "name": "keys",
+      "frame": 3,
+      "region": "gold",
+      "pixels": 6177,
+      "baseline": {
+        "Mse": 0.0008121942220360791,
+        "LinearRgbEnergyRatio": 1.0139695104665407,
+        "MaxError": 0.28592733648924296
+      },
+      "filtered": {
+        "Mse": 0.00012402799335989488,
+        "LinearRgbEnergyRatio": 1.002801906821823,
+        "MaxError": 0.21852163508719658
+      },
+      "materialCoverageMse": 0.00050555330004452
+    },
+    {
+      "name": "keys",
+      "frame": 3,
+      "region": "keys",
+      "pixels": 401,
+      "baseline": {
+        "Mse": 0.0023805272808963373,
+        "LinearRgbEnergyRatio": 1.0494954362083908,
+        "MaxError": 0.11736241669663647
+      },
+      "filtered": {
+        "Mse": 0.002304480719509145,
+        "LinearRgbEnergyRatio": 1.0477941730697398,
+        "MaxError": 0.11998924480578049
+      },
+      "materialCoverageMse": 0
+    },
+    {
+      "name": "bevel",
+      "frame": 0,
+      "region": "gold",
+      "pixels": 1736,
+      "baseline": {
+        "Mse": 0.0021896596033484303,
+        "LinearRgbEnergyRatio": 0.978379421499097,
+        "MaxError": 0.14442964555956272
+      },
+      "filtered": {
+        "Mse": 0.00015994615866746684,
+        "LinearRgbEnergyRatio": 1.0139178111642075,
+        "MaxError": 0.07895145305233611
+      },
+      "materialCoverageMse": 0.002075617214501728
+    },
+    {
+      "name": "bevel",
+      "frame": 0,
+      "region": "keys",
+      "pixels": 365,
+      "baseline": {
+        "Mse": 0.00030553330363019036,
+        "LinearRgbEnergyRatio": 0.9800178583722066,
+        "MaxError": 0.07621580445681606
+      },
+      "filtered": {
+        "Mse": 0.0003064989588980103,
+        "LinearRgbEnergyRatio": 0.9797109610236948,
+        "MaxError": 0.07623050026939432
+      },
+      "materialCoverageMse": 0.00046821489726027395
+    },
+    {
+      "name": "bevel",
+      "frame": 1,
+      "region": "gold",
+      "pixels": 1730,
+      "baseline": {
+        "Mse": 0.0021174407535768432,
+        "LinearRgbEnergyRatio": 0.9839934196375035,
+        "MaxError": 0.16511402936859132
+      },
+      "filtered": {
+        "Mse": 0.00028349132073467723,
+        "LinearRgbEnergyRatio": 1.0186838347830727,
+        "MaxError": 0.09961148927431655
+      },
+      "materialCoverageMse": 0.0022191394960260117
+    },
+    {
+      "name": "bevel",
+      "frame": 1,
+      "region": "keys",
+      "pixels": 356,
+      "baseline": {
+        "Mse": 0.0002995804160160901,
+        "LinearRgbEnergyRatio": 0.9765162155225733,
+        "MaxError": 0.07524902092751763
+      },
+      "filtered": {
+        "Mse": 0.00030030194160581735,
+        "LinearRgbEnergyRatio": 0.9762045535946366,
+        "MaxError": 0.07532097276123512
+      },
+      "materialCoverageMse": 0.00034357992450842695
+    },
+    {
+      "name": "bevel",
+      "frame": 2,
+      "region": "gold",
+      "pixels": 1703,
+      "baseline": {
+        "Mse": 0.0022123742114097847,
+        "LinearRgbEnergyRatio": 0.9885769396069269,
+        "MaxError": 0.17568459270707454
+      },
+      "filtered": {
+        "Mse": 0.00026627382860378636,
+        "LinearRgbEnergyRatio": 1.0139259751390886,
+        "MaxError": 0.16067768171804078
+      },
+      "materialCoverageMse": 0.002150387184380505
+    },
+    {
+      "name": "bevel",
+      "frame": 2,
+      "region": "keys",
+      "pixels": 357,
+      "baseline": {
+        "Mse": 0.00029658096140910387,
+        "LinearRgbEnergyRatio": 0.9802608177361066,
+        "MaxError": 0.07573786078969626
+      },
+      "filtered": {
+        "Mse": 0.0002973617104533663,
+        "LinearRgbEnergyRatio": 0.9799617388691337,
+        "MaxError": 0.07579568844637603
+      },
+      "materialCoverageMse": 0.0004992231267507002
+    },
+    {
+      "name": "bevel",
+      "frame": 3,
+      "region": "gold",
+      "pixels": 1673,
+      "baseline": {
+        "Mse": 0.002384488346307361,
+        "LinearRgbEnergyRatio": 0.9803871936621116,
+        "MaxError": 0.18413873596972408
+      },
+      "filtered": {
+        "Mse": 0.0001146649160067297,
+        "LinearRgbEnergyRatio": 0.9935926875585338,
+        "MaxError": 0.06285825041552379
+      },
+      "materialCoverageMse": 0.001968593563209803
+    },
+    {
+      "name": "bevel",
+      "frame": 3,
+      "region": "keys",
+      "pixels": 352,
+      "baseline": {
+        "Mse": 0.00025512439678857576,
+        "LinearRgbEnergyRatio": 0.9911456311104645,
+        "MaxError": 0.07565670361903688
+      },
+      "filtered": {
+        "Mse": 0.00025576653309522057,
+        "LinearRgbEnergyRatio": 0.9907888814555514,
+        "MaxError": 0.07568565097287655
+      },
+      "materialCoverageMse": 0.00032528963955965907
+    }
+  ]
+}

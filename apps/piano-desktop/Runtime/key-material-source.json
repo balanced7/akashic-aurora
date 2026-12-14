@@ -1,0 +1,52 @@
+[
+  {
+    "sha256": "97BDC992B1905BDDDF6B549914364B2F8BBD30070DA84CFFB2F508EC0D713231",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\material-themes.mjs",
+    "file": "material-themes.mjs"
+  },
+  {
+    "sha256": "5AE4B97A3F5644F1F48BDB7E3EC848414565E10AFA55A46CF0D7033CA3C8D1BC",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\material-theme-shader.mjs",
+    "file": "material-theme-shader.mjs"
+  },
+  {
+    "sha256": "C85A340FA9A3C5C94B802B73D4346E74CAA8C6C2E09E8D024FFA27D4C1C5AB18",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-field-shader.mjs",
+    "file": "key-field-shader.mjs"
+  },
+  {
+    "sha256": "24D3AFBC18FAFBBA35C8435DECAFA0BFEBDC736B9057F89C12A26BBE061206E8",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-forge-shader.mjs",
+    "file": "key-forge-shader.mjs"
+  },
+  {
+    "sha256": "1F4524A687CA6799B7065E2C007FBD27EBADA990788B6637184668A78C053F82",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-field-model.mjs",
+    "file": "key-field-model.mjs"
+  },
+  {
+    "sha256": "44060D8B80E5648EE6BFFB99CFC4D546E7D7D7F90A855CF38EED16A71FC62753",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-field-response.mjs",
+    "file": "key-field-response.mjs"
+  },
+  {
+    "sha256": "17E79FFCA55FEC78771F161801917AF03C46234879F401B5ED314C70E6083881",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-material-model.mjs",
+    "file": "key-material-model.mjs"
+  },
+  {
+    "sha256": "E8DDEADB63059CD019726CD349E0FA2ADA8C6ED9774465FF7A55783C64886DF4",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-address.mjs",
+    "file": "key-address.mjs"
+  },
+  {
+    "sha256": "17F2A7C9B978F0CC91984927AA9A78402221DD1BC02F6978FE68C0EC7DBB8BF5",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-look-presets.mjs",
+    "file": "key-look-presets.mjs"
+  },
+  {
+    "sha256": "02275ED98C306D452256FEA17D93E0D7BBF79AC00651726821D011F2EF881F0B",
+    "source": "E:\\AI-Setup\\arsenal\\web\\piano\\key-scale-material.js",
+    "file": "key-scale-material.js"
+  }
+]

@@ -1,0 +1,27 @@
+import {build} from 'esbuild';
+import {createCanvas} from '@napi-rs/canvas';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+import {resolve,join} from 'node:path';
+import {sourceHash as studioSourceHash,bakeInputs} from '../Runtime/studio-probe-data.mjs';
+const actualStudioHash=createHash('sha256').update(Buffer.concat(await Promise.all(bakeInputs.map(p=>readFile(new URL('../'+p,import.meta.url)))))).digest('hex');
+if(actualStudioHash!==studioSourceHash)throw Error('Studio source changed. Run node tools/bake-studio.mjs before exporting instruments.');
+const at=process.argv.indexOf('--output-dir'),external=at<0?null:resolve(process.argv[at+1]);
+const output=name=>external?join(external,name.replace('collection/','collection.')):new URL('../Assets/'+name,import.meta.url);
+globalThis.document={createElement:tag=>{if(tag!=='canvas')throw Error(tag);return createCanvas(1,1);}};
+const piano=await readFile(new URL('../../../arsenal/web/piano.js',import.meta.url),'utf8');
+const theory=piano.match(/\/\/ ===== THEORY BEGIN[^\n]*\n([\s\S]+?)\/\/ ===== THEORY END =====/);if(!theory)throw Error('Theory source fence missing');
+if(!external)await writeFile(output('theory.mjs'),theory[1]+'\nexport {Theory};\n');
+await import('../Runtime/instruments.mjs');
+await mkdir(external??new URL('../Assets/collection/',import.meta.url),{recursive:true});
+const catalogue=JSON.parse(nativeCatalog()),receipt=[];
+for(const {id}of catalogue){const data=JSON.parse(nativeInit(id));
+ const json=JSON.stringify(data),bytes=gzipSync(json,{level:9});
+ await writeFile(output(`collection/${id}.json.gz`),bytes);
+ receipt.push({id,meshes:data.meshes.length,textures:data.textures.length,first:data.first,last:data.last,bytes:bytes.length,sha256:createHash('sha256').update(json).digest('hex')});
+ console.log(`${id}: ${data.meshes.length} meshes, ${data.textures.length} textures, ${bytes.length} bytes`);
+}
+const bundle=await build({entryPoints:[new URL('../Runtime/instruments.mjs',import.meta.url).pathname.replace(/^\/(\w:)/,'$1')],bundle:true,format:'iife',platform:'neutral',minify:true,write:false,target:'es2022',metafile:true});
+await writeFile(output('instruments.js'),bundle.outputFiles[0].contents);
+await writeFile(output('collection/catalog.json'),JSON.stringify({instruments:catalogue,receipt,bundleSha256:createHash('sha256').update(bundle.outputFiles[0].contents).digest('hex'),inputs:await Promise.all(Object.keys(bundle.metafile.inputs).map(async path=>({path,sha256:createHash('sha256').update(await readFile(path)).digest('hex')}))),theorySourceSha256:createHash('sha256').update(piano).digest('hex')},null,2));

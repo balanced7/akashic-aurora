@@ -1,0 +1,15 @@
+{
+  "name": "arsenal-piano-native-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node tools/export-crystal.mjs && node tools/build-instruments.mjs && node tools/build-harmony.mjs && node tools/build-vfx.mjs && node tools/build-icon.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

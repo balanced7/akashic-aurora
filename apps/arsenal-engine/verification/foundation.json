@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-12T14:49:40.2713984Z",
+  "scope": "First shared camera and animation math extraction",
+  "engineTests": 14,
+  "pianoTests": 71,
+  "independentProjectedCorners": 7200,
+  "legacyFramingComparisons": 2304,
+  "nativeSourceHashChecks": "passed",
+  "lockedRestore": "passed",
+  "singleFilePublish": "passed",
+  "independentReview": "numerical findings resolved",
+  "engineAssemblySha256": "0c12d5c81b641f0d7832759539f98ee1dcc1c1f46d2f42ee6974afb6387f82f7",
+  "executableSha256": "3609f25588142e57793e2e2eb1b8787828ab7fb9e166629dc2e37a0ed06f0a7c",
+  "smoke": {
+    "frames": 1362,
+    "width": 954,
+    "height": 602,
+    "hardwareMidiEnabled": false,
+    "midiPackets": 0,
+    "nonFinite": 0,
+    "cameraViews": [
+      true,
+      true,
+      true
+    ],
+    "settingsReload": true,
+    "resize": true,
+    "minimizedPumpWorked": true
+  },
+  "limitations": [
+    "Current production renderer remains OpenGL",
+    "Full physics, scene graph and animation tracks are not implemented",
+    "Diagnostic render is not a 4K performance benchmark",
+    "Existing piano and FL Studio processes were not restarted"
+  ]
+}

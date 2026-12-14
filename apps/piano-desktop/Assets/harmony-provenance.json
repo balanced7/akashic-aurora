@@ -1,0 +1,33 @@
+{
+  "sha256": "9f92e3c6dc57da4a43b7fa217c5b593872458d7ec1540bc36d0c0d951b0a7867",
+  "inputs": [
+    {
+      "path": "Assets/theory.mjs",
+      "sha256": "3c582ff5fd289427f7b92b7315c7ea76e80bf74b411a88d7ce93ee95c243b83a"
+    },
+    {
+      "path": "../../arsenal/web/piano/nashville.js",
+      "sha256": "612879b91a0c76ad51bc13b4dbf11acb03306a61f383eaca3a5ef80041dbccbb"
+    },
+    {
+      "path": "../../arsenal/web/piano/spell.js",
+      "sha256": "1ffd43bbb46cc32c5f12cb80efffbf7d497a1ae89327bd67bc655ef6fdf1c2d5"
+    },
+    {
+      "path": "../../arsenal/web/piano/chordread.js",
+      "sha256": "6f4d4fda3fee09d613878a6810e57022b82670d634d8e659cb111280f3822c59"
+    },
+    {
+      "path": "Runtime/scales.mjs",
+      "sha256": "22b34e993b4d543928e3b6ab21f5340f640398423486c76aebceb5fd6eae3927"
+    },
+    {
+      "path": "Runtime/harmony.mjs",
+      "sha256": "eb00921d34b69616a2048926d65eab40a39d782d32816843c24a4dc5d9891a57"
+    },
+    {
+      "path": "Runtime/harmony-entry.mjs",
+      "sha256": "9d7c401e40a29f596b4967cff389a2f914088cf8d2e8c4b2e0536e37bde02982"
+    }
+  ]
+}

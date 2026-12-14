@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-12T15:47:41.8218892+00:00",
+  "backend": "Direct3D 12",
+  "Adapter": "AMD Radeon RX 9070 XT",
+  "DebugLayer": true,
+  "assetSha256": "8B4FF5723F2A12B1067D582AA9CD3AD8111797D441B5933C1564FAE21D832618",
+  "scope": "Shared NoteEngine + V8 scene runtime consumed by D3D12. Key/hammer transforms and standard key emission; no hardware MIDI, UI, HDR presentation, themes or full VFX parity.",
+  "frames": 121,
+  "width": 1280,
+  "height": 720,
+  "samples": 4,
+  "changedKeys": 5,
+  "emissiveKeys": 5,
+  "changedMechanisms": 3,
+  "heldImageMse": 0.0011295154803737549,
+  "releasedImageMse": 0,
+  "stuckNotes": 0,
+  "gpuRenderResolveMedianMs": 0.53676,
+  "ValidationMessages": []
+}

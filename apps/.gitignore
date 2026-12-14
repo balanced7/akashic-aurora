@@ -1,0 +1,6 @@
+# Native project build output and local test logs are not source artifacts.
+**/bin/
+**/obj/
+**/node_modules/
+**/artifacts/
+**/Tests/*.log

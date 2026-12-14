@@ -1,0 +1,102 @@
+{
+  "utc": "2026-12-12T15:50:02.222176+00:00",
+  "scope": "Shared portable piano core, renderer-independent V8 adapter, preserved OpenGL app, D3D12 key/mechanism animation development path. No production DirectX switch or Android build.",
+  "checks": {
+    "piano": {
+      "passed": 76,
+      "total": 76
+    },
+    "engine": {
+      "passed": 14,
+      "total": 14,
+      "projectedCorners": 7200
+    },
+    "scripting": {
+      "passed": 19,
+      "total": 19,
+      "realInstruments": 16
+    },
+    "nativeSourceHash": "passed",
+    "lockedRestore": "passed",
+    "singleFilePublish": "passed",
+    "directReload": {
+      "cases": 16,
+      "performanceStatePreserved": true,
+      "cameraPreserved": true,
+      "queuedDuringReload": 4,
+      "stuckVoices": 0
+    }
+  },
+  "openGlIdenticalCaptureCount": 21,
+  "openGlCaptureSha256": {
+    "glass-piano-1114x762-High.png": "a4db7376a29e2f3cddb7466690b22a4d4b5f3b96980cfc34b85fb2d4e56fe060",
+    "glass-piano-1114x762-Reference.png": "4ab3add6c8c10e525eb2320ef490c27338f582160e81d943898d4ab53d39d56f",
+    "glass-piano-1114x762-Ultra.png": "e027585d347cde589789cd74b0e3b21d39ff32c91075d2c65079fca27cb769f2",
+    "glass-piano-1920x1080-High.png": "d8e92eb6b6913511edfdc2ba537d70d44910b77031fe640ffed42d2d2e850344",
+    "glass-piano-1920x1080-Reference.png": "98405641d740010d56cf560050a9f6bfa54a954c37d15b846e95f955cf97ce30",
+    "glass-piano-1920x1080-Ultra.png": "3b6b14ceefabdeda7284d8d6d1b5c9a48bdc795c670bc2ba44cacec55e9effc1",
+    "glass-piano-2560x1440-High.png": "ff008de7f7746cb70ef8d7076c3970270ff89f90c1e47fb8d675ae9b9d4452c0",
+    "glass-piano-2560x1440-Reference.png": "3f214c21ee963734a3843cde35e1a59422deea5c80045d8c6e03f0a2a83c51d9",
+    "glass-piano-2560x1440-Ultra.png": "233caa7123b71a028f3960e7354bad109f7b3439bb8c9f5d9c885046d5c56562",
+    "glass-piano-3840x2160-High.png": "91b90a3e4a36d413c44b8b72f752bdd0725aa35b9a34b3d8d467a02c4cd5ed6d",
+    "glass-piano-3840x2160-Reference.png": "9d27fd853ba93ed65187dd37af3324ac34b0dbd10b308682c44b5ed776fd1c39",
+    "glass-piano-3840x2160-Ultra.png": "a0f5f76b5906cedb0d981a4d8fba4a5169a0ba778bc18df1be0c4b1e3ecf04b0",
+    "glass-piano-640x360-High.png": "9ef84d84eb28bb07230afb881d6adb79679a43ae375686d2a7743a90d531c290",
+    "glass-piano-640x360-Reference.png": "dbf13e012c3b69ff4a017af5d262e42bac2c3496f69526ef6c9340184e57d040",
+    "glass-piano-640x360-Ultra.png": "dc194d409e6d104d14f7accbf275e1a6eaa1c0dc8d2c3763d24d7bc2aba9fc6a",
+    "glass-piano-720x1280-High.png": "74e3965137e995332ec016726c68408a533ee1f69fd2ba775c6c85617f600c13",
+    "glass-piano-720x1280-Reference.png": "2f589e3eb7c1427f48e2b4579c19c5348a6ed1a958782cfa6ddafb08defadd6d",
+    "glass-piano-720x1280-Ultra.png": "36f5ba33591a72576894638ac9ae6276a364d3bc9fd42aa98ee67eb519d09d81",
+    "glass-piano-853x479-High.png": "a343d3f19a94d95f33c50eebc8da7ec940004e9579039e5e2ed86c8ef6f2e1f8",
+    "glass-piano-853x479-Reference.png": "0fd6e226fecda814ec470ce2222e8437829f81a0678a8a6c604aae8c576c6277",
+    "glass-piano-853x479-Ultra.png": "424472d0472b66eb100fb66ddeddc8dd57077ac7689dc31c16b4ddb0eb0e12b3"
+  },
+  "d3d12StaticIdenticalRawHdrCaptureCount": 74,
+  "d3d12StaticAcceptance": {
+    "evaluated": true,
+    "passed": true,
+    "failures": [],
+    "sceneImprovementMinimum": 0.1,
+    "highlightEnergyTolerance": 0.05,
+    "highlightMseRegressionTolerance": 0.05
+  },
+  "d3d12Animation": {
+    "utc": "2026-12-12T15:47:41.8218892+00:00",
+    "backend": "Direct3D 12",
+    "Adapter": "AMD Radeon RX 9070 XT",
+    "DebugLayer": true,
+    "assetSha256": "8B4FF5723F2A12B1067D582AA9CD3AD8111797D441B5933C1564FAE21D832618",
+    "scope": "Shared NoteEngine + V8 scene runtime consumed by D3D12. Key/hammer transforms and standard key emission; no hardware MIDI, UI, HDR presentation, themes or full VFX parity.",
+    "frames": 121,
+    "width": 1280,
+    "height": 720,
+    "samples": 4,
+    "changedKeys": 5,
+    "emissiveKeys": 5,
+    "changedMechanisms": 3,
+    "heldImageMse": 0.0011295154803737549,
+    "releasedImageMse": 0,
+    "stuckNotes": 0,
+    "gpuRenderResolveMedianMs": 0.53676,
+    "ValidationMessages": []
+  },
+  "sourceSha256": {
+    "apps/piano-core/Scene/SceneState.cs": "8d1aa9e59657e4a15091a113eac9317ed2825b89fa52eace087b0c0529a57d70",
+    "apps/piano-core/Scene/SceneCamera.cs": "a19d9dd5aff53115b9a86c536d80f199be6dcceb178d9137c625e747b7870c6f",
+    "apps/piano-scripting/V8SceneRuntime.cs": "9884f79f9c7119e9b319d052dd0f7efaada13e55093617d592bd7c37a524f79d",
+    "apps/piano-desktop/Graphics/CollectionScene.cs": "92ade262ab480e80555f201394967c567e0e7eadf4d7ddd959bc0aef4af0e513",
+    "apps/piano-render-lab/PianoAsset.cs": "7db7eac561a9f362c2b992d49bdaaee436acdb3bc5b602a82ddfced6fe04568d",
+    "apps/piano-render-lab/PianoStudyRenderer.cs": "a08091708d4320e0b65f87432740ccd3bbaa921ee2724f92e60837db529075ac",
+    "apps/piano-render-lab/Shaders/piano-study.hlsl": "8a800f34b039ed416e1a075c897691bfd5f03dd02467bf78fe8957346625a5d4"
+  },
+  "limits": [
+    "Full watcher UI drill did not complete: timed out after the diagnostic window became minimized outside its planned minimize/restore cycle. A standalone small-window smoke reproduced the paused rendering state. No cause attributed to the renderer extraction; direct reload tests passed.",
+    "D3D lab fences and reads back each frame; reported GPU render/resolve times exclude the whole application.",
+    "Themes, procedural string animation, full lighting/glass/VFX, UI, production D3D12 presentation and Android host/runtime remain pending."
+  ],
+  "liveProcessesPreserved": {
+    "pianoPid": 68468,
+    "flStudioPid": 67492
+  },
+  "artifactRoot": "C:\\Users\\L5\\PianoVisualReview-20261212"
+}
